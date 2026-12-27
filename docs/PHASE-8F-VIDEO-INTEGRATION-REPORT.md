@@ -1,0 +1,50 @@
+# Phase 8F — Client media integration
+
+## Status
+
+The three engagement artworks and the silent team banner are integrated and locally tested. **Wedding film replacement remains incomplete.** The four demo entries and their public assets were removed. The section now offers the existing Drive portfolio link until verified wedding footage is supplied.
+
+Branch `codex/phase-8f-real-client-media` continues from Phase 8E `e9395b9`. No deployment, domain or DNS changes were made.
+
+## Engagement
+
+The exact requested WebP filenames were not present in the available Desktop and Downloads files. The matching user-provided JPEG artworks were present and used directly, preserving their text and composition.
+
+| Supplied JPEG | Integrated asset |
+|---|---|
+| WhatsApp Image 2026-12-27 at 9.09.31 PM (2).jpeg | eng-just-engaged |
+| WhatsApp Image 2026-12-27 at 9.09.32 PM.jpeg | eng-vishal-suhasi |
+| WhatsApp Image 2026-12-27 at 9.09.31 PM (1).jpeg | eng-king-groom |
+
+Each has 480, 960 and 1279 px WebP variants with descriptive alt text. The three new images appear in Engagement. Existing gallery images were preserved. The original JPEGs are retained under the ignored local `client-source/engagement-input/` folder.
+
+## Team banner
+
+The locally available file named `monu photography & events.mp4` shows camera operators and the studio crew at a lit event. Its duplicate named `(1)` had the same file hash. The filename matches the requested Drive root candidate; the remote file identity was not independently hash-verified.
+
+- Source duration 15.114549 seconds, portrait 1080 × 1920 at 30 fps.
+- Web output `assets/video/team-studio.mp4` is 720 × 1280 at 30 fps, 15.114549 seconds, 4,815,572 bytes and has zero audio tracks.
+- The poster is extracted from the output at 9.5 seconds.
+- The wide banner keeps the portrait footage fully visible, with a blurred backdrop and burgundy/gold styling. It plays muted when visible, loops, pauses offscreen, and has a pause/play control.
+- Reduced motion starts paused. A video-error fallback keeps the poster visible.
+- The original source is retained locally in `client-source/team-source/`. The separately supplied `lv_0_20261227211401.mp4` also showed the team and was not used in the output.
+
+## Wedding films still needed
+
+Public folder listings were inspected. WEDDING exposed seven entries, PRE WEDDING five, ENGAGEMENT eight and ANNIVERSARRY two. Candidate names include `WEDDING HIGHLIGHT 20 DEC.mp4`, `TEASER WEDDING.mp4` and `Pre Wedding In Rishikesh.mp4`. These are listing names only. Their footage, durations and soundtracks were not verified. Anniversary entries were not classified as wedding films.
+
+No remote video or soundtrack was retrieved. Public listing access does not establish usable footage or soundtrack permissions. Please provide the selected original wedding/pre-wedding videos directly as local files, ideally silent or with audio cleared for website use. Then inspect each video, measure its duration, extract its matching poster and populate the `V` entries in `public/assets/js/main.js`. Each entry requires `title`, `durationLabel`, `video` and `poster`.
+
+## Verification
+
+- Production build passed with 404 files and 58,355,333 bytes, excluding local metadata.
+- Chrome at 360, 390, 768, 1024 and 1440 px passed engagement image decoding, lightbox interaction, banner playback, pause/play, muted state and horizontal overflow checks.
+- Reduced-motion startup, manual play and simulated banner error fallback passed.
+- Player switching was exercised with temporary local team-video fixtures only. Real wedding-video switching and matching thumbnails remain unverified until source films are supplied.
+- Booking validation and next/back passed. Booking markup and `form.js`, contact details and enquiry flow were unchanged.
+- No local console errors or failed local requests were observed. Desktop and mobile banner screenshots were reviewed.
+- No real enquiries were sent. Physical-device testing remains pending.
+
+## Reproduction
+
+The static build needs no media tools. To rebuild, run `node scripts/build.mjs`. The optional preparation scripts use Pillow for the provided JPEGs and macOS AVFoundation for the silent team video and poster. Their source files are retained locally outside the public build.

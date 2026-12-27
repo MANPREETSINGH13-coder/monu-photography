@@ -14,10 +14,43 @@ $("#flt").innerHTML=CATS.map((c,i)=>`<button type="button" aria-pressed="${!i}">
 const drawG=()=>{const l=ALL.filter(k=>cur=="All"||P[k][2]==cur);$("#ms").innerHTML=l.slice(0,full?l.length:8).map((k,i)=>`<button class="ph" data-i="${i}" aria-label="View: ${P[k][1]}"><img src="${src(k)}" ${photoAttrs(k,"(max-width: 560px) 100vw, (max-width: 850px) 45vw, 30vw")} alt="${P[k][1]}" loading="lazy" decoding="async"></button>`).join("");$("#ms").onclick=e=>{const b=e.target.closest(".ph");if(b)openL(l,+b.dataset.i)};const mb=$("#more");mb.hidden=l.length<=8;mb.textContent=full?"Show fewer":`Show all ${l.length} photos`};drawG();
 $("#more").onclick=()=>{full=!full;drawG();if(!full)$("#flt").scrollIntoView({block:"center"})};
 $("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.textContent;full=true;$$("#flt button").forEach(x=>x.setAttribute("aria-pressed",x==b));drawG()};
-/* films */
-const V=[["Highlight Film 1","Highlight clip · 24 sec","assets/video/film-01.mp4","assets/images/film-01-poster.jpg"],["Highlight Film 2","Highlight clip · 24 sec","assets/video/film-02.mp4","assets/images/film-02-poster.jpg"],["Reel 1","Reel · 24 sec","assets/video/film-03.mp4","assets/images/film-03-poster.jpg"],["Reel 2","Reel · 24 sec","assets/video/film-04.mp4","assets/images/film-04-poster.jpg"]];
-function loadF(i,play){const f=V[i];$("#pl").innerHTML=`<video id="fv" controls playsinline preload="none" poster="${f[3]}" aria-label="${f[0]}" hidden></video><button class="pos" id="pos" style="background-image:url(${f[3]})" aria-label="Play ${f[0]}"><span class="bp"></span></button>`;const v=$("#fv"),p=$("#pos"),go=()=>{p.hidden=true;v.hidden=false;v.src=f[2];v.play().catch(()=>{})};p.onclick=go;if(play)go();$("#ft").textContent=f[0];$("#fm").textContent=f[1];$$(".fb").forEach((b,j)=>b.setAttribute("aria-current",j==i))}
-$("#fl2").innerHTML=V.map((f,i)=>`<button class="fb" data-f="${i}"><img src="${f[3]}" width="854" height="480" alt="" loading="lazy" decoding="async"><span><span class="fb-title">${f[0]}</span><small>${f[1]}</small></span></button>`).join("");$("#fl2").onclick=e=>{const b=e.target.closest(".fb");if(b)loadF(+b.dataset.f,1)};loadF(0);
+/* Films are populated only from reviewed client footage.
+   Each entry needs title, durationLabel, video and a matching poster. */
+const V=[];
+function loadF(i,play){
+ const f=V[i];if(!f)return;
+ $("#pl").innerHTML=`<video id="fv" controls playsinline preload="none" poster="${f.poster}" aria-label="${f.title}" hidden></video><button class="pos" id="pos" style="background-image:url('${f.poster}')" aria-label="Play ${f.title}"><span class="bp"></span></button>`;
+ const v=$("#fv"),p=$("#pos"),go=()=>{p.hidden=true;v.hidden=false;v.src=f.video;v.play().catch(()=>{p.hidden=false;v.hidden=true})};
+ p.onclick=go;if(play)go();
+ $("#ft").textContent=f.title;$("#fm").textContent=f.durationLabel;
+ $$(".fb").forEach((b,j)=>b.setAttribute("aria-current",j==i));
+}
+if(V.length){
+ $("#fl2").innerHTML=V.map((f,i)=>`<button class="fb" data-f="${i}"><img src="${f.poster}" width="854" height="480" alt="" loading="lazy" decoding="async"><span><span class="fb-title">${f.title}</span><small>${f.durationLabel}</small></span></button>`).join("");
+ $("#fl2").onclick=e=>{const b=e.target.closest(".fb");if(b)loadF(+b.dataset.f,1)};
+ loadF(0,false);
+}else{
+ $("#pl").innerHTML='<div class="film-empty">Wedding films will appear here when available.</div>';
+ $("#ft").textContent="Wedding films";$("#fm").textContent="";
+ $("#fl2").innerHTML='<a class="btn" href="https://drive.google.com/drive/folders/112d2AtACsruPyGeYzdEdHu_uSQlOpNFK?usp=sharing" target="_blank" rel="noopener noreferrer">View Our Complete Work ↗</a>';
+}
+/* Silent studio banner. Respect reduced motion and pause off screen. */
+{
+ const v=$("#team-video"),b=$("#team-toggle"),err=$("#team-error");
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ let visible=false,manual=false,pausedByUser=false,failed=false;
+ const label=()=>{b.textContent=v.paused?"Play video":"Pause video";b.setAttribute("aria-label",v.paused?"Play team video":"Pause team video")};
+ const play=()=>{if(failed)return;v.muted=true;v.play().catch(label)};
+ const update=()=>{if(visible&&!pausedByUser&&(!motion.matches||manual))play();else v.pause()};
+ v.addEventListener("play",label);v.addEventListener("pause",label);
+ v.addEventListener("error",()=>{failed=true;v.pause();b.hidden=true;err.hidden=false});
+ b.onclick=()=>{if(v.paused){manual=true;pausedByUser=false;play()}else{pausedByUser=true;v.pause()}};
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update()},{threshold:.15});observer.observe(v);
+ }else{visible=true;update()}
+ motion.addEventListener("change",()=>{manual=false;update()});
+ label();
+}
 /* services, packages, etc */
 const SV=[["Wedding Photography","Wedding photography and cinematography.","p266","Wedding Photography & Cinematography"],["Cinematic Wedding Films","Cinematic wedding films.","p062","Wedding Photography & Cinematography"],["Pre-Wedding Films","Pre-wedding photography and films.","p181","Pre-Wedding"],["Bridal & Candid Portraits","Bridal and candid portraits.","p080","Bridal & Candid Portraits"]];
 $("#sg").innerHTML=SV.map(s=>`<article class="sv up"><img src="${src(s[2])}" ${photoAttrs(s[2],"(max-width: 600px) 90vw, 25vw")} alt="" loading="lazy" decoding="async"><h3>${s[0]}</h3><p>${s[1]}</p><div><a class="btn sm" href="#enquire" data-s="${s[3]}">Request a Quote</a></div></article>`).join("");
