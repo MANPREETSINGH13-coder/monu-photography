@@ -1,5 +1,5 @@
 /* nav */
-const bg=$("#bg"),lk=$("#lk"),setM=o=>{lk.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":""};bg.onclick=()=>setM(!lk.classList.contains("open"));lk.onclick=e=>{if(e.target.closest("a"))setM(false)};
+const bg=$("#bg"),lk=$("#lk"),setM=o=>{lk.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu");bg.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":""};bg.onclick=()=>setM(!lk.classList.contains("open"));lk.onclick=e=>{if(e.target.closest("a"))setM(false)};
 /* gate */
 {const g=$("#gate");$("#gn").innerHTML=[..."MONU PHOTOGRAPHY"].map((c,i)=>`<span style="--i:${i}">${c==" "?"&nbsp;":c}</span>`).join("");document.body.style.overflow="hidden";setTimeout(()=>g.classList.add("open"),RM?0:3400);setTimeout(()=>document.body.classList.add("go"),RM?0:3700);setTimeout(()=>{g.remove();document.body.style.overflow=""},RM?100:5600)}
 /* mandala */
