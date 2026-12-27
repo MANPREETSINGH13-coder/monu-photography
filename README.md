@@ -12,6 +12,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 -d public
 
 Open http://127.0.0.1:8000. No frontend installation is required.
 
+## Local production build
+
+Use Node.js 22.13 or newer. No package installation is required.
+
+```sh
+node scripts/build.mjs
+python3 -m http.server 8001 --bind 127.0.0.1 -d dist
+```
+
+Open http://127.0.0.1:8001. The generated `dist/` contains the static website, a build manifest and a generated-output marker. Only `public/` is copied. The build does not deploy or start the WhatsApp backend. Rebuilding replaces only a directory bearing the generated marker. Review the client approval checklist before any publication.
+
+See `docs/PHASE-8C-DEPLOYMENT-PREPARATION.md` for hosting options and release prerequisites.
+
 ## Portfolio and contact
 
 The Home and Our Work buttons open the client-supplied Drive folder in a new tab. The site does not copy or embed its contents. Phone and WhatsApp use +91 97935 18065. The confirmed Instagram link is in the studio contact area.
