@@ -14,25 +14,55 @@ $("#flt").innerHTML=CATS.map((c,i)=>`<button type="button" aria-pressed="${!i}">
 const drawG=()=>{const l=ALL.filter(k=>cur=="All"||P[k][2]==cur);$("#ms").innerHTML=l.slice(0,full?l.length:8).map((k,i)=>`<button class="ph" data-i="${i}" aria-label="View: ${P[k][1]}"><img src="${src(k)}" ${photoAttrs(k,"(max-width: 560px) 100vw, (max-width: 850px) 45vw, 30vw")} alt="${P[k][1]}" loading="lazy" decoding="async"></button>`).join("");$("#ms").onclick=e=>{const b=e.target.closest(".ph");if(b)openL(l,+b.dataset.i)};const mb=$("#more");mb.hidden=l.length<=8;mb.textContent=full?"Show fewer":`Show all ${l.length} photos`};drawG();
 $("#more").onclick=()=>{full=!full;drawG();if(!full)$("#flt").scrollIntoView({block:"center"})};
 $("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.textContent;full=true;$$("#flt button").forEach(x=>x.setAttribute("aria-pressed",x==b));drawG()};
-/* Films are populated only from reviewed client footage.
-   Each entry needs title, durationLabel, video and a matching poster. */
+/* Add entries only after reviewing the footage and confirming permission.
+   Fields: title, category, sourceFilename, durationLabel, video, poster. */
 const V=[];
-function loadF(i,play){
- const f=V[i];if(!f)return;
- $("#pl").innerHTML=`<video id="fv" controls playsinline preload="none" poster="${f.poster}" aria-label="${f.title}" hidden></video><button class="pos" id="pos" style="background-image:url('${f.poster}')" aria-label="Play ${f.title}"><span class="bp"></span></button>`;
- const v=$("#fv"),p=$("#pos"),go=()=>{p.hidden=true;v.hidden=false;v.src=f.video;v.play().catch(()=>{p.hidden=false;v.hidden=true})};
- p.onclick=go;if(play)go();
- $("#ft").textContent=f.title;$("#fm").textContent=f.durationLabel;
- $$(".fb").forEach((b,j)=>b.setAttribute("aria-current",j==i));
-}
-if(V.length){
- $("#fl2").innerHTML=V.map((f,i)=>`<button class="fb" data-f="${i}"><img src="${f.poster}" width="854" height="480" alt="" loading="lazy" decoding="async"><span><span class="fb-title">${f.title}</span><small>${f.durationLabel}</small></span></button>`).join("");
- $("#fl2").onclick=e=>{const b=e.target.closest(".fb");if(b)loadF(+b.dataset.f,1)};
- loadF(0,false);
-}else{
- $("#pl").innerHTML='<div class="film-empty">Wedding films will appear here when available.</div>';
- $("#ft").textContent="Wedding films";$("#fm").textContent="";
- $("#fl2").innerHTML='<a class="btn" href="https://drive.google.com/drive/folders/112d2AtACsruPyGeYzdEdHu_uSQlOpNFK?usp=sharing" target="_blank" rel="noopener noreferrer">View Our Complete Work ↗</a>';
+{
+ const player=$("#pl"),cards=$("#fl2"),title=$("#ft"),meta=$("#fm");
+ let selected=0;
+ function selectFilm(i,autoplay=false){
+  const f=V[i];if(!f)return;
+  selected=i;
+  const previous=player.querySelector("video");if(previous)previous.pause();
+  const video=document.createElement("video");
+  video.controls=true;video.playsInline=true;video.preload="none";
+  video.poster=f.poster;video.setAttribute("aria-label",f.title);
+  const play=document.createElement("button");play.type="button";play.className="pos";
+  play.setAttribute("aria-label","Play "+f.title);
+  play.style.backgroundImage=`url("${f.poster}")`;
+  const icon=document.createElement("span");icon.className="bp";play.append(icon);
+  const error=document.createElement("p");error.className="film-error";error.hidden=true;
+  error.textContent="This film could not be played. Please try another film.";
+  const start=()=>{
+   if(!video.getAttribute("src"))video.src=f.video;
+   video.hidden=false;play.hidden=true;error.hidden=true;
+   video.play().catch(()=>{play.hidden=false;video.hidden=true});
+  };
+  video.hidden=true;video.addEventListener("error",()=>{video.hidden=true;play.hidden=false;error.hidden=false});
+  play.onclick=start;player.replaceChildren(video,play,error);
+  title.textContent=f.title;meta.textContent=f.category+" · "+f.durationLabel;
+  cards.querySelectorAll(".fb").forEach((button,j)=>button.setAttribute("aria-pressed",String(j===selected)));
+  if(autoplay)start();
+ }
+ if(V.length){
+  V.forEach((f,i)=>{
+   const button=document.createElement("button");button.type="button";button.className="fb";
+   button.setAttribute("aria-controls","pl");
+   const image=document.createElement("img");image.src=f.poster;image.alt="";image.loading="lazy";image.decoding="async";
+   const text=document.createElement("span"),name=document.createElement("span"),detail=document.createElement("small");
+   name.className="fb-title";name.textContent=f.title;detail.textContent=f.category+" · "+f.durationLabel;
+   text.append(name,detail);button.append(image,text);button.onclick=()=>selectFilm(i,true);cards.append(button);
+  });
+  selectFilm(0);
+ }else{
+  const empty=document.createElement("div");empty.className="film-empty";
+  empty.textContent="The studio’s film collection is being prepared.";
+  player.replaceChildren(empty);title.textContent="Stories in Motion";meta.textContent="";
+  const link=document.createElement("a");link.className="btn";
+  link.href="https://drive.google.com/drive/folders/112d2AtACsruPyGeYzdEdHu_uSQlOpNFK?usp=sharing";
+  link.target="_blank";link.rel="noopener noreferrer";link.textContent="View Our Complete Work ↗";
+  cards.replaceChildren(link);
+ }
 }
 /* Silent studio banner. Respect reduced motion and pause off screen. */
 {

@@ -93,3 +93,34 @@ Playback remains muted, looping and inline. The existing visibility-based player
 The full-width opening has been removed. The original hero is first again. The existing studio player now forms the background of the Ajay Soni card in Our Story, with a burgundy gradient, gold frame, signature and compact playback controls. Both existing clips remain selectable. No additional video element or media was added.
 
 Local Chrome checks passed at 360, 390, 768, 1024 and 1440 px for hero order, single player placement, playback, pause, clip switching and horizontal overflow. Reduced-motion startup remained paused and no JavaScript exceptions were observed. Desktop and mobile layouts were reviewed. The production build passed with 406 files and 63,245,425 bytes.
+
+## Curated Stories in Motion review
+
+The local inbox contains only `lv_0_20261227211401.mp4`, already used in the studio selector. It was not reused as an event film. No event teaser was imported or published.
+
+The shared Drive folder was accessible for listing. The event folders contained video files directly in the visible listings; no nested Teaser folder was shown in the folders checked. The following are candidates for review based on filenames and folder location only, not final selections.
+
+| Drive folder | Visible filename | Size shown |
+|---|---|---|
+| [WEDDING](https://drive.google.com/drive/folders/1ozQovaFuyE4FseRZ2hnOhNB8E3CPYWQ7) | TEASER WEDDING.mp4 | 134.1 MB |
+| [PRE WEDDING](https://drive.google.com/drive/folders/1IZI5jsFAv_ms1N16xPPqkNcMtE5WKTke) | Priyansh & Apoorva teaser.4k...mp4 | 501.6 MB |
+| [ENGAGEMENT](https://drive.google.com/drive/folders/1hAfsRAOniCia8uUNS4Hcy_TRAokf4qha) | Anshay Engagement teaser.mp4 | 548.2 MB |
+| [HALDI](https://drive.google.com/drive/folders/1429o4AgAkqg38SQ7oSUsKnuI93OtBkDJ) | haldi teaser (1).mp4 | 279.2 MB |
+| [BIRTHDAY](https://drive.google.com/drive/folders/1gIPS3EKjYfh64Q06XTLaLELlBxkZTpXF) | birthday teaser final .mp4 | 303.6 MB |
+| [ANNIVERSARRY](https://drive.google.com/drive/folders/13BIhrQg6XOqWrfFqQhwTVPmK1yRVkRlp) | Teaser (1).mp4 | 140.5 MB |
+
+The pre-wedding preview displayed one still frame. Full footage quality, audio rights, exact filenames where truncated, durations and matching thumbnails remain unverified. No download or publication permission for these videos was established. Folder names are provisional category references.
+
+The existing Stories in Motion player now supports a responsive, keyboard-operable selection of reviewed films, with lazy poster images, native controls and an error message. Its list remains empty until approved local files and matching posters are available. No candidate is presented as a verified selection.
+
+The latest request placed the existing studio opening back before the hero. The Ajay Soni card returned to its static design. Only one studio player exists.
+
+### Remaining work
+
+Obtain explicit permission for the selected videos and any audio, and provide the approved originals in `media-inbox/`. Review the full clips, verify duration and category, create matching posters and web derivatives, and populate the film list with the strongest 4–6 distinct clips. Test real playback and switching after import.
+
+### Verification for curated layout
+
+- `node --check public/assets/js/main.js`, `git diff --check` and `node scripts/build.mjs` passed. The build contains 406 files, 63,249,683 bytes.
+- Local Chrome at 360, 390, 768, 1024 and 1440 px showed no horizontal overflow or JavaScript exceptions. The opening studio player played and paused, the empty film state and portfolio link rendered, and the booking form remained present.
+- Reduced-motion startup kept the studio video paused. Real event-film playback, poster matching, duration and switching remain untested because no approved event clips were available locally.
