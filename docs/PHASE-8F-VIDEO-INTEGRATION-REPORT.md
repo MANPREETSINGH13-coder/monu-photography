@@ -124,3 +124,9 @@ Obtain explicit permission for the selected videos and any audio, and provide th
 - `node --check public/assets/js/main.js`, `git diff --check` and `node scripts/build.mjs` passed. The build contains 406 files, 63,249,683 bytes.
 - Local Chrome at 360, 390, 768, 1024 and 1440 px showed no horizontal overflow or JavaScript exceptions. The opening studio player played and paused, the empty film state and portfolio link rendered, and the booking form remained present.
 - Reduced-motion startup kept the studio video paused. Real event-film playback, poster matching, duration and switching remain untested because no approved event clips were available locally.
+
+### Placement correction
+
+The owner requested the studio video beside Ajay Soni again. The opening banner has been removed and the single studio player is now the background of the framed Our Story card. The original hero is first. The curated film layout remains unchanged.
+
+The build passed with 406 files totaling 63,247,929 bytes. Local Chrome checks at 360, 390, 768, 1024 and 1440 px confirmed placement, playback, pause and clip switching, with no horizontal overflow or JavaScript exceptions. Reduced-motion startup stayed paused.
