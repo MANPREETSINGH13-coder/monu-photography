@@ -130,3 +130,32 @@ Obtain explicit permission for the selected videos and any audio, and provide th
 The owner requested the studio video beside Ajay Soni again. The opening banner has been removed and the single studio player is now the background of the framed Our Story card. The original hero is first. The curated film layout remains unchanged.
 
 The build passed with 406 files totaling 63,247,929 bytes. Local Chrome checks at 360, 390, 768, 1024 and 1440 px confirmed placement, playback, pause and clip switching, with no horizontal overflow or JavaScript exceptions. Reduced-motion startup stayed paused.
+
+## Missing teaser diagnosis
+
+The current film configuration is `const V=[]` in `public/assets/js/main.js`. No event video or poster URLs are configured. The section deliberately renders its empty state and portfolio link. There are no broken event URLs to repair because no event entries exist.
+
+The project inbox contains only `lv_0_20261227211401.mp4`. The public video folder contains `team-studio.mp4` and `team-behind-camera.mp4`, both studio footage. Other local source copies are studio footage. A filename search in Downloads and Desktop found no matching event teasers. These studio clips were not substituted for event films.
+
+Local HTTP HEAD checks returned 200 for both public MP4 files and their matching WebP posters. This confirms file delivery, not event playback. There are no configured event videos to test in the browser.
+
+### Drive access and pending approvals
+
+The shared folder and the following event folder listings were accessible. The visible files were directly in the event folders, with no nested Teaser subfolder shown. These are candidate filenames from the listings, not verified selections.
+
+| Source folder | Filename | Duration | Playback |
+|---|---|---|---|
+| [WEDDING](https://drive.google.com/drive/folders/1ozQovaFuyE4FseRZ2hnOhNB8E3CPYWQ7) | TEASER WEDDING.mp4 | Unverified | Not tested |
+| [PRE WEDDING](https://drive.google.com/drive/folders/1IZI5jsFAv_ms1N16xPPqkNcMtE5WKTke) | Teaser (2).mp4 | Unverified | Not tested |
+| [ENGAGEMENT](https://drive.google.com/drive/folders/1hAfsRAOniCia8uUNS4Hcy_TRAokf4qha) | Anshay Engagement teaser.mp4 | Unverified | Not tested |
+| [HALDI](https://drive.google.com/drive/folders/1429o4AgAkqg38SQ7oSUsKnuI93OtBkDJ) | haldi teaser (1).mp4 | Unverified | Not tested |
+| [BIRTHDAY](https://drive.google.com/drive/folders/1gIPS3EKjYfh64Q06XTLaLELlBxkZTpXF) | birthday teaser final .mp4 | Unverified | Not tested |
+| [ANNIVERSARRY](https://drive.google.com/drive/folders/13BIhrQg6XOqWrfFqQhwTVPmK1yRVkRlp) | Teaser (1).mp4 | Unverified | Not tested |
+
+The listings do not establish permission to republish these videos or their audio. The existing approval record covers the selected photographs and does not establish rights for these specific teasers. Download controls were visible in the Drive preview; a download was not attempted because publication approval and audio rights were not established. No technical download denial was observed.
+
+### Required to complete
+
+Provide the approved original videos in `media-inbox/` with permission for website use and confirmation of audio rights, or provide approved silent versions. Review each full clip, measure duration and codec, extract a matching poster, prepare web derivatives and populate `V` with the verified entries. Test every actual clip and switching in the browser before marking integration complete.
+
+The team player, engagement photographs and Booking & Slot form were left unchanged. No event videos were integrated in this diagnostic pass. No deployment or DNS changes were made.
