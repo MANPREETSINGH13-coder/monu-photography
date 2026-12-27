@@ -3,3 +3,11 @@
 !.env.example
 node_modules/
 .DS_Store
+
+# Local integration runtime files
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
