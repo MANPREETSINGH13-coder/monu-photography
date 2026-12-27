@@ -2,7 +2,7 @@
 
 ## Status
 
-The three engagement artworks and the silent team banner are integrated and locally tested. **Wedding film replacement remains incomplete.** The four demo entries and their public assets were removed. The section now offers the existing Drive portfolio link until verified wedding footage is supplied.
+The three engagement artworks and two silent team clips are integrated and locally tested. **Wedding film replacement remains incomplete.** The four demo entries and their public assets were removed. The section now offers the existing Drive portfolio link until verified wedding footage is supplied.
 
 Branch `codex/phase-8f-real-client-media` continues from Phase 8E `e9395b9`. No deployment, domain or DNS changes were made.
 
@@ -27,7 +27,7 @@ The locally available file named `monu photography & events.mp4` shows camera op
 - The poster is extracted from the output at 9.5 seconds.
 - The wide banner keeps the portrait footage fully visible, with a blurred backdrop and burgundy/gold styling. It plays muted when visible, loops, pauses offscreen, and has a pause/play control.
 - Reduced motion starts paused. A video-error fallback keeps the poster visible.
-- The original source is retained locally in `client-source/team-source/`. The separately supplied `lv_0_20261227211401.mp4` also showed the team and was not used in the output.
+- The original source is retained locally in `client-source/team-source/`. The separately supplied `lv_0_20261227211401.mp4` also showed the team. The inbox follow-up integrated it as an optional second studio clip.
 
 ## Wedding films still needed
 
@@ -48,3 +48,28 @@ No remote video or soundtrack was retrieved. Public listing access does not esta
 ## Reproduction
 
 The static build needs no media tools. To rebuild, run `node scripts/build.mjs`. The optional preparation scripts use Pillow for the provided JPEGs and macOS AVFoundation for the silent team video and poster. Their source files are retained locally outside the public build.
+
+## Media inbox follow-up
+
+The project initially had no `media-inbox/` directory. It was created and the explicitly supplied local `lv_0_20261227211401.mp4` was copied into it. Recursive inspection found one video. The inbox is ignored by Git and excluded from the public build.
+
+| File | Content | Duration | Resolution | Orientation | Original bytes |
+|---|---|---:|---|---|---:|
+| lv_0_20261227211401.mp4 | Camera operators and studio crew at a lit event | 22.870549 s | 1080 × 1920, 30 fps | Portrait | 28,088,958 |
+
+Eight frames were reviewed in a local contact sheet. The footage supports the studio category. It does not establish a wedding, pre-wedding or engagement highlight, so no such category was assigned. The original remained byte-identical after processing, with SHA-256 `a9e6d34067625f69be1aeb1c044f6c7b9c3184e89950068cb5d76bab4ed8f75a`.
+
+The second silent web clip is `assets/video/team-behind-camera.mp4`, 720 × 1280, 30 fps, 22.866666 seconds and 4,814,947 bytes. Its matching poster was extracted from the output at 9.5 seconds. The original had one audio track. The web derivative has none. The existing team clip remains the default. The new Next studio clip control switches between them.
+
+### Follow-up verification
+
+- Both studio clips played and switched in local Chrome at 360, 390, 768, 1024 and 1440 px. Pause/play, reduced motion, poster/error fallback and no horizontal overflow passed.
+- All three engagement additions decoded and opened in the lightbox. Booking validation and navigation passed.
+- No console exceptions were observed. Switching canceled in-flight video requests with `net::ERR_ABORTED`; these were expected cancellations. Both clips subsequently played.
+- The production build passed with 406 files and 63,245,170 bytes. Source originals remain outside the build.
+
+### Still pending
+
+No wedding, pre-wedding, engagement or reel footage was present in the inbox. Place the corresponding original files in `media-inbox/` for a further visual review. Unclear clips will need owner confirmation before categorization. No wedding film cards were populated with the team footage.
+
+No deployment or DNS changes were made.

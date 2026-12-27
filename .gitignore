@@ -20,3 +20,6 @@ client-source/
 
 # Local build metadata, outside the deployment output
 .monu-build/
+
+# Client originals supplied for local review
+media-inbox/

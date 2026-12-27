@@ -36,15 +36,25 @@ if(V.length){
 }
 /* Silent studio banner. Respect reduced motion and pause off screen. */
 {
- const v=$("#team-video"),b=$("#team-toggle"),err=$("#team-error");
+ const v=$("#team-video"),b=$("#team-toggle"),err=$("#team-error"),next=$("#team-next");
+ const clips=[
+  ["assets/video/team-studio.mp4","assets/images/team-studio-poster.webp"],
+  ["assets/video/team-behind-camera.mp4","assets/images/team-behind-camera-poster.webp"]
+ ];
  const motion=matchMedia("(prefers-reduced-motion: reduce)");
- let visible=false,manual=false,pausedByUser=false,failed=false;
+ let visible=false,manual=false,pausedByUser=false,failed=false,index=0;
  const label=()=>{b.textContent=v.paused?"Play video":"Pause video";b.setAttribute("aria-label",v.paused?"Play team video":"Pause team video")};
  const play=()=>{if(failed)return;v.muted=true;v.play().catch(label)};
  const update=()=>{if(visible&&!pausedByUser&&(!motion.matches||manual))play();else v.pause()};
  v.addEventListener("play",label);v.addEventListener("pause",label);
  v.addEventListener("error",()=>{failed=true;v.pause();b.hidden=true;err.hidden=false});
  b.onclick=()=>{if(v.paused){manual=true;pausedByUser=false;play()}else{pausedByUser=true;v.pause()}};
+ next.onclick=()=>{
+  index=(index+1)%clips.length;failed=false;err.hidden=true;b.hidden=false;
+  v.pause();v.poster=clips[index][1];v.src=clips[index][0];
+  v.load();$("#team-count").textContent="Clip "+(index+1)+" of "+clips.length;
+  update();
+ };
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update()},{threshold:.15});observer.observe(v);
  }else{visible=true;update()}
