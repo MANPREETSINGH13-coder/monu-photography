@@ -21,13 +21,13 @@ node scripts/build.mjs
 python3 -m http.server 8001 --bind 127.0.0.1 -d dist
 ```
 
-Open http://127.0.0.1:8001. The generated `dist/` contains the static website, a build manifest and a generated-output marker. Only `public/` is copied. The build does not deploy or start the WhatsApp backend. Rebuilding replaces only a directory bearing the generated marker. Review the client approval checklist before any publication.
+Open http://127.0.0.1:8001. The generated `dist/` contains only the static website. Only `public/` is copied. The build manifest is stored locally in `.monu-build/manifest.json`, outside the deployment output. The build does not deploy or start the WhatsApp backend. Rebuilding checks the previous generated files before replacing them. Review the client approval checklist before any publication.
 
 See `docs/PHASE-8C-DEPLOYMENT-PREPARATION.md` for hosting options and release prerequisites.
 
 ## Portfolio and contact
 
-The Home and Our Work buttons open the client-supplied Drive folder in a new tab. The site does not copy or embed its contents. Phone and WhatsApp use +91 97935 18065. The confirmed Instagram link is in the studio contact area.
+The Home and Our Work buttons open the client-supplied Drive folder in a new tab. The site does not embed the folder. Selected client photographs are served locally as responsive WebP files. Original JPEGs remain outside the build in the ignored `client-source/` directory. Phone and WhatsApp use +91 97935 18065. The confirmed Instagram link is in the studio contact area.
 
 ## WhatsApp assistant groundwork
 

@@ -76,4 +76,4 @@ python3 -m http.server 8001 --bind 127.0.0.1 -d dist
 
 Open http://127.0.0.1:8001 on the same computer. If the preview is already running, use the existing URL.
 
-Before any public release, obtain final approval for the selected images and confirm individual usage rights. No hosting, publishing or external account changes were made.
+Phase 8E update — The project owner reports client approval of the website and its portfolio content, covering the selected Drive photographs. Individual photographer/model releases and other asset rights were not supplied and remain unverified. See the Phase 8B approval record. No hosting, publishing or external account changes were made.

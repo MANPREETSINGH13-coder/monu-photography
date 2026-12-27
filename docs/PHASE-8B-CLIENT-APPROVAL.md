@@ -15,11 +15,11 @@ This address works on the computer running the preview server. No public deploym
 - Phone and WhatsApp — +91 97935 18065
 - Instagram — @monuphotography7311140111
 
-These details were supplied for the site. Final review sign-off is pending.
+These details were supplied for the site. In Phase 8E, the project owner reported that the client approved the website and its portfolio content. The approval date and named client approver were not supplied.
 
 ## Review checklist
 
-For each item, record Approved, Requested change, Rejected or Pending.
+The website and portfolio have reported blanket approval. Individual checks below remain pending where no specific confirmation was supplied.
 
 | Item | Status | Client notes |
 |---|---|---|
@@ -27,7 +27,7 @@ For each item, record Approved, Requested change, Rejected or Pending.
 | Address and contact number | Pending | |
 | About and biography wording | Pending | |
 | Services and FAQs | Pending | |
-| Photography and video portfolio | Pending | |
+| Photography and video portfolio | Website and portfolio content approved as reported by project owner | Selected Drive photographs included in the reported portfolio approval. Separate rights documentation remains unverified. |
 | Drive folder access for intended visitors | Pending | |
 | Instagram link | Pending | |
 | Booking & Slot form and enquiry wording | Pending | |
@@ -50,11 +50,11 @@ Do not publish unconfirmed details.
 
 ## Approval record
 
-- Approved items — None formally recorded
+- Approved items — Website and portfolio content, as reported by the project owner in Phase 8E
 - Requested changes — None received
 - Rejected items — None received
-- Pending confirmations — Review checklist, individual media permissions and commercial terms
-- Client approval status — Pending
+- Pending confirmations — Individual rights and restrictions, specific checklist confirmations and commercial terms
+- Client approval status — Website and portfolio approved according to the project owner
 - Client approver — Not supplied
 - Date of approval — Not supplied
 

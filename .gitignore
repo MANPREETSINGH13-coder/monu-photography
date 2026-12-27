@@ -17,3 +17,6 @@ dist/
 
 # Original client media, kept locally outside the production build
 client-source/
+
+# Local build metadata, outside the deployment output
+.monu-build/
