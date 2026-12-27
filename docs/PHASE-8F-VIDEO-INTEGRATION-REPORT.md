@@ -73,3 +73,17 @@ The second silent web clip is `assets/video/team-behind-camera.mp4`, 720 × 1280
 No wedding, pre-wedding, engagement or reel footage was present in the inbox. Place the corresponding original files in `media-inbox/` for a further visual review. Unclear clips will need owner confirmation before categorization. No wedding film cards were populated with the team footage.
 
 No deployment or DNS changes were made.
+
+## Cinematic opening update
+
+The existing studio section now sits directly below the fixed navigation and before the original hero. The old section position was removed. Both existing studio clips and their matching posters remain available through the clip selector. The opening uses a full-width poster backdrop, a burgundy overlay and a gentle horizontal drift. Wide screens retain the portrait footage's aspect ratio over the softened backdrop. Mobile uses a full-width crop.
+
+Playback remains muted, looping and inline. The existing visibility-based player starts playback when visible, pauses off screen, and offers an accessible pause/play button. Reduced-motion visitors see the poster until they choose to play. The video remains preload="none" and the poster provides a fallback.
+
+### Verification
+
+- Local Chrome at 360, 390, 768, 1024 and 1440 px confirmed the opening precedes the hero, only one studio player exists, playback advances, pause/play works, and no horizontal overflow occurs.
+- Reduced-motion startup stayed paused with animation disabled and a poster available. No JavaScript exceptions were observed.
+- Desktop and mobile screenshots were reviewed. The Booking & Slot form remains present and its markup and logic were unchanged.
+- `node --check public/assets/js/main.js`, `git diff --check` and `node scripts/build.mjs` passed. The build contained 406 files totaling 63,247,178 bytes.
+- No new media was added. No deployment, DNS changes or merge occurred.

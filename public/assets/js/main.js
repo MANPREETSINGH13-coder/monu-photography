@@ -43,7 +43,7 @@ if(V.length){
  ];
  const motion=matchMedia("(prefers-reduced-motion: reduce)");
  let visible=false,manual=false,pausedByUser=false,failed=false,index=0;
- const label=()=>{b.textContent=v.paused?"Play video":"Pause video";b.setAttribute("aria-label",v.paused?"Play team video":"Pause team video")};
+ const label=()=>{$("#studio-team").classList.toggle("is-playing",!v.paused);b.textContent=v.paused?"Play video":"Pause video";b.setAttribute("aria-label",v.paused?"Play team video":"Pause team video")};
  const play=()=>{if(failed)return;v.muted=true;v.play().catch(label)};
  const update=()=>{if(visible&&!pausedByUser&&(!motion.matches||manual))play();else v.pause()};
  v.addEventListener("play",label);v.addEventListener("pause",label);
@@ -51,7 +51,7 @@ if(V.length){
  b.onclick=()=>{if(v.paused){manual=true;pausedByUser=false;play()}else{pausedByUser=true;v.pause()}};
  next.onclick=()=>{
   index=(index+1)%clips.length;failed=false;err.hidden=true;b.hidden=false;
-  v.pause();v.poster=clips[index][1];v.src=clips[index][0];
+  v.pause();v.poster=clips[index][1];$(".team-media").style.setProperty("--studio-poster",`url("${clips[index][1]}")`);v.src=clips[index][0];
   v.load();$("#team-count").textContent="Clip "+(index+1)+" of "+clips.length;
   update();
  };
