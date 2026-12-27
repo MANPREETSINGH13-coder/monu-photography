@@ -87,3 +87,9 @@ Playback remains muted, looping and inline. The existing visibility-based player
 - Desktop and mobile screenshots were reviewed. The Booking & Slot form remains present and its markup and logic were unchanged.
 - `node --check public/assets/js/main.js`, `git diff --check` and `node scripts/build.mjs` passed. The build contained 406 files totaling 63,247,178 bytes.
 - No new media was added. No deployment, DNS changes or merge occurred.
+
+### Our Story placement correction
+
+The full-width opening has been removed. The original hero is first again. The existing studio player now forms the background of the Ajay Soni card in Our Story, with a burgundy gradient, gold frame, signature and compact playback controls. Both existing clips remain selectable. No additional video element or media was added.
+
+Local Chrome checks passed at 360, 390, 768, 1024 and 1440 px for hero order, single player placement, playback, pause, clip switching and horizontal overflow. Reduced-motion startup remained paused and no JavaScript exceptions were observed. Desktop and mobile layouts were reviewed. The production build passed with 406 files and 63,245,425 bytes.
