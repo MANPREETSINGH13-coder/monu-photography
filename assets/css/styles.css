@@ -114,6 +114,10 @@ dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100v
 .team-toggle-btn::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-block:7px solid transparent;margin-left:3px}
 .team-toggle-btn[aria-pressed=true]::before{width:12px;height:15px;border:0;margin:0;background:linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px,currentColor 8px 12px)}
 .team-error{font-size:.75rem;color:#f0dacc}
+.info .contact-owner-line{display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:0 9px}
+.info .contact-owner-line strong{font:500 1rem/1.35 "Cormorant Garamond",Georgia,serif;color:var(--iv)}
+.info .contact-owner-line small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.info .contact-owner-line a{font-weight:500}
 .team-error{margin:0}
 @media(prefers-reduced-motion:reduce){.studio-portrait video,.team-toggle-btn{animation:none;transition:none;transform:none}}
 /* Editorial film selection */
