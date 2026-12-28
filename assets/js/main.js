@@ -53,13 +53,23 @@ const V=[
   if(autoplay)start();
  }
  if(V.length){
+  let preWeddingItems=null;
   V.forEach((f,i)=>{
    const button=document.createElement("button");button.type="button";button.className="fb";
    button.setAttribute("aria-controls","pl");
    const image=document.createElement("img");image.src=f.poster;image.alt="";image.loading="lazy";image.decoding="async";
    const text=document.createElement("span"),name=document.createElement("span"),detail=document.createElement("small");
    name.className="fb-title";name.textContent=f.title;detail.textContent=f.category+" · "+f.durationLabel;
-   text.append(name,detail);button.append(image,text);button.onclick=()=>selectFilm(i,true);cards.append(button);
+   text.append(name,detail);button.append(image,text);button.onclick=()=>selectFilm(i,true);
+   if(f.category==="Pre-Wedding"){
+    if(!preWeddingItems){
+     const group=document.createElement("section");group.className="film-category-group";group.setAttribute("aria-label","Pre-Wedding films");
+     const heading=document.createElement("h3");heading.textContent="Pre-Wedding";
+     preWeddingItems=document.createElement("div");preWeddingItems.className="film-category-items";
+     group.append(heading,preWeddingItems);cards.append(group);
+    }
+    preWeddingItems.append(button);
+   }else cards.append(button);
   });
   selectFilm(0);
  }else{
