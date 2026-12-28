@@ -60,7 +60,7 @@ const V=[
    const image=document.createElement("img");image.src=f.poster;image.alt="";image.loading="lazy";image.decoding="async";
    const text=document.createElement("span"),name=document.createElement("span"),detail=document.createElement("small");
    name.className="fb-title";name.textContent=f.title;detail.textContent=f.category+" · "+f.durationLabel;
-   text.append(name,detail);button.append(image,text);button.onclick=()=>selectFilm(i,true);
+   text.append(name,detail);button.append(image,text);button.onclick=()=>{selectFilm(i,true);if(window.matchMedia("(max-width: 1099px)").matches)player.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})};
    if(f.category==="Pre-Wedding"){
     if(!preWeddingItems){
      const group=document.createElement("section");group.className="film-category-group";group.setAttribute("aria-label","Pre-Wedding films");

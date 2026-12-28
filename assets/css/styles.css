@@ -114,7 +114,7 @@ dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100v
 @media(prefers-reduced-motion:reduce){.studio-portrait video{animation:none}}
 /* Editorial film selection */
 #films .fw{grid-template-columns:minmax(0,1fr)}
-#films .fl2:has(.fb){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#films .fl2:has(.fb){grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
 #films .fb{height:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px;overflow:hidden;transition:background .3s,border-color .3s,transform .3s}
 #films .fb img{aspect-ratio:16/9;transition:filter .4s;object-fit:cover}
 #films .fb>span{padding:2px 4px 6px}
@@ -124,5 +124,5 @@ dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100v
 #films .film-error{position:absolute;bottom:0;left:0;right:0;margin:0;padding:8px;background:#27060d;color:var(--iv);text-align:center;font-size:.8rem}
 #films .film-empty{min-height:160px;background:radial-gradient(ellipse at 70% 20%,#643025,#27060d 75%);border:1px solid rgba(217,178,95,.35);border-radius:16px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.4rem,3vw,2.4rem)}
 @media(max-width:599px){#films .fl2:has(.fb){grid-template-columns:minmax(0,1fr)}}
-@media(min-width:1200px){#films .fl2:has(.fb){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){#films .fw{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 @media(max-width:480px){#films .fb-title{font-size:1rem}}
