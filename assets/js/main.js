@@ -18,8 +18,8 @@ $("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.text
    Fields: title, category, sourceFilename, durationLabel, video, poster. */
 const V=[
  {title:"Wedding",category:"Wedding",sourceFilename:"teaser.mp4",durationLabel:"1:03",video:"assets/video/stories/wedding.mp4",poster:"assets/images/stories/wedding.webp"},
- {title:"Pre-Wedding in Rishikesh",category:"Pre-Wedding",sourceFilename:"Pre Wedding In Rishikesh.mp4",durationLabel:"2:45",video:"assets/video/stories/pre-wedding.mp4",poster:"assets/images/stories/pre-wedding.webp"},
- {title:"Pre-Wedding — ShubhKarman & Gaga",category:"Pre-Wedding",sourceFilename:"Teaser (2).mp4",durationLabel:"1:15",video:"assets/video/stories/pre-wedding-shubh-gaga.mp4",poster:"assets/images/stories/pre-wedding-shubh-gaga.webp"},
+ {title:"Clip 1",category:"Pre-Wedding",sourceFilename:"Pre Wedding In Rishikesh.mp4",durationLabel:"2:45",video:"assets/video/stories/pre-wedding.mp4",poster:"assets/images/stories/pre-wedding.webp"},
+ {title:"Clip 2",category:"Pre-Wedding",sourceFilename:"Teaser (2).mp4",durationLabel:"1:15",video:"assets/video/stories/pre-wedding-shubh-gaga.mp4",poster:"assets/images/stories/pre-wedding-shubh-gaga.webp"},
  {title:"AHAD",category:"Muslim Wedding",sourceFilename:"AHAD.mp4",durationLabel:"1:16",video:"assets/video/stories/muslim-wedding.mp4",poster:"assets/images/stories/muslim-wedding.webp"},
  {title:"Engagement",category:"Engagement",sourceFilename:"YASH RING TEASER.mp4",durationLabel:"1:14",video:"assets/video/stories/engagement.mp4",poster:"assets/images/stories/engagement.webp"},
  {title:"Haldi",category:"Haldi",sourceFilename:"haldi teaser (1).mp4",durationLabel:"0:57",video:"assets/video/stories/haldi.mp4",poster:"assets/images/stories/haldi.webp"},
