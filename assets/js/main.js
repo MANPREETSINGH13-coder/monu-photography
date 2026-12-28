@@ -17,8 +17,9 @@ $("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.text
 /* Add entries only after reviewing the footage and confirming permission.
    Fields: title, category, sourceFilename, durationLabel, video, poster. */
 const V=[
- {title:"Wedding",category:"Wedding",sourceFilename:"TEASER WEDDING.mp4",durationLabel:"1:00",video:"assets/video/stories/wedding.mp4",poster:"assets/images/stories/wedding.webp"},
- {title:"Pre-Wedding",category:"Pre-Wedding",sourceFilename:"Teaser (2).mp4",durationLabel:"1:15",video:"assets/video/stories/pre-wedding.mp4",poster:"assets/images/stories/pre-wedding.webp"},
+ {title:"Wedding",category:"Wedding",sourceFilename:"teaser.mp4",durationLabel:"1:03",video:"assets/video/stories/wedding.mp4",poster:"assets/images/stories/wedding.webp"},
+ {title:"Pre-Wedding in Rishikesh",category:"Pre-Wedding",sourceFilename:"Pre Wedding In Rishikesh.mp4",durationLabel:"2:45",video:"assets/video/stories/pre-wedding.mp4",poster:"assets/images/stories/pre-wedding.webp"},
+ {title:"AHAD",category:"Muslim Wedding",sourceFilename:"AHAD.mp4",durationLabel:"1:16",video:"assets/video/stories/muslim-wedding.mp4",poster:"assets/images/stories/muslim-wedding.webp"},
  {title:"Engagement",category:"Engagement",sourceFilename:"Anshay Engagement teaser.mp4",durationLabel:"3:01",video:"assets/video/stories/engagement.mp4",poster:"assets/images/stories/engagement.webp"},
  {title:"Haldi",category:"Haldi",sourceFilename:"haldi teaser (1).mp4",durationLabel:"0:57",video:"assets/video/stories/haldi.mp4",poster:"assets/images/stories/haldi.webp"},
  {title:"Birthday",category:"Birthday",sourceFilename:"birthday teaser final .mp4",durationLabel:"0:34",video:"assets/video/stories/birthday.mp4",poster:"assets/images/stories/birthday.webp"}
@@ -100,7 +101,7 @@ const V=[
 /* services, packages, etc */
 const SV=[["Wedding Photography","Wedding photography and cinematography.","p266","Wedding Photography & Cinematography"],["Cinematic Wedding Films","Cinematic wedding films.","p062","Wedding Photography & Cinematography"],["Pre-Wedding Films","Pre-wedding photography and films.","p181","Pre-Wedding"],["Bridal & Candid Portraits","Bridal and candid portraits.","p080","Bridal & Candid Portraits"]];
 $("#sg").innerHTML=SV.map(s=>`<article class="sv up"><img src="${src(s[2])}" ${photoAttrs(s[2],"(max-width: 600px) 90vw, 25vw")} alt="" loading="lazy" decoding="async"><h3>${s[0]}</h3><p>${s[1]}</p><div><a class="btn sm" href="#enquire" data-s="${s[3]}">Request a Quote</a></div></article>`).join("");
-$("#info").innerHTML=[["Studio","Monu Photography &amp; Event<br>Durga Bakery ke paas, Basement, Ghanta Ghar, Shahjahanpur, UP 242001"],["Working hours","10:00 AM – 8:30 PM"],["Call","<a href=\"tel:+919793518065\">+91 97935 18065</a>"],["WhatsApp",`<a href="${wa()}" target="_blank" rel="noopener">+91 97935 18065</a>`],["Instagram",`<a href="https://www.instagram.com/monuphotography7311140111" target="_blank" rel="noopener noreferrer">@monuphotography7311140111</a>`]].map(r=>`<div><span>${r[0]}</span>${r[1]}</div>`).join("");
+$("#info").innerHTML=[["Studio","Monu Photography &amp; Event<br>Near Rathore Clinic, D.S. Virk Tower Basement, Ladki Mandi Road, Ghanta Ghar, Shahjahanpur, UP"],["Working hours","10:00 AM – 8:30 PM"],["Call","<a href=\"tel:+917311140111\">+91 73111 40111</a>"],["WhatsApp",`<a href="${wa()}" target="_blank" rel="noopener">+91 97935 18065</a>`],["Instagram",`<a href="https://www.instagram.com/monuphotography7311140111" target="_blank" rel="noopener noreferrer">@monuphotography7311140111</a>`]].map(r=>`<div><span>${r[0]}</span>${r[1]}</div>`).join("");
 $$("[data-wa]").forEach(a=>{a.href=wa();a.target="_blank";a.rel="noopener"});$("#yr").textContent=new Date().getFullYear();
 
 // Use the existing enquiry form until a booking responder URL is provided.
