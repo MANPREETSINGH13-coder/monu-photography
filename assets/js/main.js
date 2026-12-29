@@ -82,18 +82,19 @@ const V=[
   cards.replaceChildren(link);
  }
 }
-/* Silent studio banner. Respect reduced motion and pause off screen. */
+/* Muted autoplay studio banner with user-controlled sound and pause. */
 {
- const root=$("#studio-team"),v=$("#team-video"),b=$("#team-toggle"),err=$("#team-error");
+ const root=$("#studio-team"),v=$("#team-video"),b=$("#team-toggle"),audio=$("#team-audio"),err=$("#team-error");
  const motion=matchMedia("(prefers-reduced-motion: reduce)");
  let visible=false,manual=false,pausedByUser=false,failed=false;
- const label=()=>{root.classList.toggle("is-playing",!v.paused);b.setAttribute("aria-label",v.paused?"Play team video":"Pause team video");b.setAttribute("aria-pressed",String(!v.paused))};
- const play=()=>{if(failed)return;v.muted=true;v.play().catch(label)};
- const toggle=()=>{if(v.paused){manual=true;pausedByUser=false;play()}else{pausedByUser=true;v.pause()}};
+ const label=()=>{root.classList.toggle("is-playing",!v.paused);b.setAttribute("aria-label",v.paused?"Play team video":"Pause team video");b.setAttribute("aria-pressed",String(!v.paused));audio.setAttribute("aria-label",v.muted?"Turn team video sound on":"Turn team video sound off");audio.setAttribute("aria-pressed",String(!v.muted))};
+ const play=()=>{if(failed)return;v.play().catch(label)};
+ const toggle=()=>{if(v.paused){manual=true;pausedByUser=false;v.muted=false;play()}else{pausedByUser=true;v.pause()}};
  const update=()=>{if(visible&&!pausedByUser&&(!motion.matches||manual))play();else v.pause()};
- v.addEventListener("play",label);v.addEventListener("pause",label);
- v.addEventListener("error",()=>{failed=true;v.pause();b.hidden=true;err.hidden=false});
+ v.addEventListener("play",label);v.addEventListener("pause",label);v.addEventListener("volumechange",label);
+ v.addEventListener("error",()=>{failed=true;v.pause();b.hidden=true;audio.hidden=true;err.hidden=false});
  b.onclick=e=>{e.stopPropagation();toggle()};
+ audio.onclick=e=>{e.stopPropagation();v.muted=!v.muted;if(!v.muted){manual=true;pausedByUser=false;if(v.paused)play()}label()};
  root.addEventListener("click",e=>{if(!e.target.closest("a,button"))toggle()});
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update()},{threshold:.15});observer.observe(v);
